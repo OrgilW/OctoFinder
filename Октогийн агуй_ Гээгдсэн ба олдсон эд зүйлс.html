@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Октогийн агуй | Гээгдсэн ба олдсон эд зүйлс | OctoLEARN London School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --deep:#061233; --orange:#FF8A1F; --sun:#FFD166; --aqua:#3EC6C6; --white:#fff; --soft:#BFD3F5;
+  --head:'Rubik','Trebuchet MS',sans-serif; --body:'Nunito','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--white);background:var(--deep);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:var(--head);line-height:1.15}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* ===== Далайн арын дэвсгэр ===== */
+.sea{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 20% -10%,rgba(62,198,198,.55),transparent 55%),
+    radial-gradient(ellipse at 85% 5%,rgba(255,209,102,.28),transparent 45%),
+    linear-gradient(180deg,#0f5a8c 0%,#0a3170 28%,#071b4a 62%,#030a22 100%)}
+.sea::before{content:"";position:absolute;top:-20%;left:-20%;width:140%;height:90%;
+  background:repeating-linear-gradient(105deg,transparent 0 70px,rgba(255,255,255,.07) 90px,transparent 130px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);
+  animation:rays 18s ease-in-out infinite alternate}
+@keyframes rays{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.sea::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 120%,rgba(255,138,31,.22),transparent 55%)}
+.bub{position:absolute;bottom:-60px;border-radius:50%;border:2px solid rgba(255,255,255,.45);
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),rgba(255,255,255,.05) 60%);
+  animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) translateX(var(--dx))}}
+
+header{background:rgba(6,18,51,.55);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav{max-width:1080px;margin:0 auto;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--head);font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--white)}
+.logo b{color:var(--orange)}
+nav a{color:var(--white);text-decoration:none;font-weight:700;margin-left:16px;font-size:.95rem}
+nav a:hover{color:var(--sun)}
+
+.hero{padding:50px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);font-weight:800;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.hero p{margin:16px 0 26px;max-width:46ch;color:var(--soft);font-size:1.1rem}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;font:700 1.02rem var(--head);text-decoration:none;border:2px solid transparent;cursor:pointer;margin:0 8px 8px 0}
+.btn.go{background:var(--orange);color:var(--deep);box-shadow:0 8px 24px rgba(255,138,31,.4)}
+.btn.go:hover{background:var(--sun)}
+.btn.line{border-color:var(--aqua);color:var(--aqua)}
+.btn.line:hover{background:var(--aqua);color:var(--deep)}
+.octo{width:100%;max-width:440px;margin:0 auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.4))}
+.arm{transform-origin:200px 230px;animation:sway 5s ease-in-out infinite}
+.arm:nth-of-type(even){animation-delay:-2.5s}
+@keyframes sway{50%{transform:rotate(3deg)}}
+.item{font-size:34px;text-anchor:middle}
+
+section{padding:50px 0}
+.title{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:6px}
+.sub{color:var(--soft);margin-bottom:24px;max-width:58ch}
+
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.tools input{flex:1;min-width:220px;padding:13px 20px;border-radius:99px;border:2px solid rgba(255,255,255,.25);font:inherit;background:rgba(255,255,255,.95);color:var(--deep)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--soft);background:transparent;color:var(--white);border-radius:99px;padding:6px 16px;font:700 .92rem var(--body);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--white);color:var(--deep);border-color:var(--white)}
+
+.glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:6px;border-bottom:6px solid var(--tag)}
+.card.found{--tag:var(--aqua)}.card.lost{--tag:var(--orange)}
+.card .ic{font-size:2.6rem}
+.card h3{font-size:1.2rem}
+.card .tag{align-self:flex-start;font-weight:800;font-size:.8rem;padding:3px 12px;border-radius:99px;background:var(--tag);color:var(--deep)}
+.card .meta{font-size:.92rem;color:var(--soft)}
+.card button{margin-top:auto;padding:10px;border-radius:14px;border:2px solid var(--white);background:transparent;font:700 .95rem var(--body);cursor:pointer;color:var(--white)}
+.card button:hover{background:var(--white);color:var(--deep)}
+.card.done{opacity:.65}
+.card.done button{border-style:dashed;cursor:default;background:transparent;color:var(--white)}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:var(--soft)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border-radius:24px;padding:24px}
+.step .ic{font-size:2rem}
+.step h3{font-size:1.3rem;margin:8px 0 4px;color:var(--sun)}
+.step p{color:var(--soft);font-size:.97rem}
+
+.report{border-radius:28px;padding:30px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:start}
+.report h2{font-size:2.1rem}
+form{display:grid;gap:12px}
+label{font-weight:700;font-size:.92rem}
+input,select{width:100%;padding:11px 14px;border:2px solid transparent;border-radius:14px;font:inherit;margin-top:4px;background:rgba(255,255,255,.95);color:var(--deep)}
+.radios{display:flex;gap:10px}
+.radios label{flex:1;border:2px solid var(--soft);border-radius:14px;padding:10px;text-align:center;cursor:pointer}
+.radios input{width:auto;margin:0 6px 0 0}
+.radios label:has(input:checked){background:var(--orange);border-color:var(--orange);color:var(--deep)}
+.ok{color:var(--sun);font-weight:700;min-height:1.4em}
+
+/* Далайн ёроол */
+footer{position:relative;margin-top:50px;padding:70px 0 26px;background:linear-gradient(180deg,transparent,rgba(3,10,34,.9) 35%);color:var(--soft)}
+.weed{position:absolute;top:0;left:0;width:100%;height:70px;display:block}
+.weed path{transform-origin:bottom;animation:sway 6s ease-in-out infinite}
+.weed path:nth-child(odd){animation-delay:-3s}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+footer h3{color:var(--orange);margin-bottom:6px;font-size:1.2rem}
+.copy{text-align:center;margin-top:24px;font-size:.88rem;opacity:.7}
+
+@media(max-width:800px){
+  .hero .wrap,.report,.steps{grid-template-columns:1fr}
+  .octo{max-width:320px;order:-1}
+  nav a{margin-left:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .arm,.sea::before,.bub,.weed path{animation:none}.bub{display:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="sea" id="sea" aria-hidden="true"></div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">Окто · <b>Гээгдсэн &amp; Олдсон</b></a>
+    <nav aria-label="Үндсэн цэс">
+      <a href="#items">Эд зүйлс</a><a href="#how">Хэрхэн ажилладаг</a><a href="#report">Мэдэгдэх</a><a href="#contact">Холбоо барих</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Юмаа гээсэн үү? Окто найман гараараа хайна.</h1>
+      <p>OctoLEARN London School-ийн гээгдсэн, олдсон эд зүйлсийн сайт. Олдсон зүйлсийг хайж, гээсэн зүйлээ мэдэгдээд Октогийн агуйгаас аваарай.</p>
+      <a class="btn go" href="#items">Олдсон зүйл хайх</a>
+      <a class="btn line" href="#report">Мэдэгдэх</a>
+    </div>
+    <svg class="octo" viewBox="0 0 400 420" role="img" aria-label="Гартаа гээгдсэн эд зүйлс барьсан улбар шар наймалж">
+      <g fill="none" stroke="#FF8A1F" stroke-width="20" stroke-linecap="round">
+        <path class="arm" d="M135 225 C95 255 60 235 55 175"/>
+        <path class="arm" d="M150 240 C120 290 85 300 75 345"/>
+        <path class="arm" d="M175 250 C165 300 150 330 150 372"/>
+        <path class="arm" d="M195 252 C195 300 200 340 190 378"/>
+        <path class="arm" d="M225 250 C235 300 250 330 250 372"/>
+        <path class="arm" d="M250 240 C280 290 315 300 325 345"/>
+        <path class="arm" d="M265 225 C305 255 340 235 345 175"/>
+        <path class="arm" d="M280 205 C330 195 360 140 345 100"/>
+      </g>
+      <text class="item" x="55" y="160">🎒</text>
+      <text class="item" x="72" y="372">🧤</text>
+      <text class="item" x="150" y="402">🔑</text>
+      <text class="item" x="195" y="410">📱</text>
+      <text class="item" x="250" y="402">🧴</text>
+      <text class="item" x="328" y="372">👓</text>
+      <text class="item" x="345" y="160">📚</text>
+      <text class="item" x="345" y="90">🧢</text>
+      <ellipse cx="200" cy="135" rx="105" ry="98" fill="#FF8A1F"/>
+      <circle cx="145" cy="90" r="9" fill="#FFB05C"/><circle cx="170" cy="70" r="6" fill="#FFB05C"/><circle cx="255" cy="85" r="8" fill="#FFB05C"/>
+      <circle cx="160" cy="140" r="27" fill="#fff"/><circle cx="240" cy="140" r="27" fill="#fff"/>
+      <circle cx="166" cy="144" r="12" fill="#061233"/><circle cx="246" cy="144" r="12" fill="#061233"/>
+      <circle cx="170" cy="139" r="4" fill="#fff"/><circle cx="250" cy="139" r="4" fill="#fff"/>
+      <path d="M178 190 Q200 208 222 190" fill="none" stroke="#061233" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="262" cy="150" r="42" fill="rgba(62,198,198,.25)" stroke="#FFD166" stroke-width="9"/>
+      <path d="M292 182 L325 215" stroke="#FFD166" stroke-width="12" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<section id="items" style="padding-top:10px">
+  <div class="wrap">
+    <h2 class="title">Окто юу олсон бэ?</h2>
+    <p class="sub">Үг бичих эсвэл төрлөө сонгоно уу. Өөрийнхөө эд зүйлийг олвол «Энэ минийх» товчийг дараад албанаас аваарай.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Хайх: цэнхэр лонх, түлхүүр, цамц..." aria-label="Эд зүйл хайх">
+      <div class="chips" id="chips" role="group" aria-label="Төрлөөр шүүх"></div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:10px">
+  <div class="wrap">
+    <h2 class="title">Хэрхэн ажилладаг вэ?</h2>
+    <p class="sub">Гурван алхам, ямар ч бичиг баримтгүй.</p>
+    <div class="steps">
+      <div class="step glass"><div class="ic">🔎</div><h3>Хайх</h3><p>Олдсон зүйлсээс нэр, төрөл, газраар нь хайна.</p></div>
+      <div class="step glass"><div class="ic">✋</div><h3>Нэхэмжлэх</h3><p>«Энэ минийх» товчийг дараад албанд нэр, ангиа хэлнэ.</p></div>
+      <div class="step glass"><div class="ic">🐙</div><h3>Авах</h3><p>Завсарлага эсвэл үдийн цагаар Октогийн агуйгаас (Үндсэн алба) аваарай.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="report" style="padding-top:10px">
+  <div class="wrap">
+    <div class="report glass">
+      <div>
+        <h2>Юм гээсэн үү? Эсвэл олсон уу?</h2>
+        <p class="sub" style="margin-top:10px">Хаана гээсэн, хаанаас олсноо Октод хэлээрэй. Олсон эд зүйлийг албанд заавал өгнө үү.</p>
+      </div>
+      <form id="form">
+        <div class="radios">
+          <label><input type="radio" name="type" value="found" checked>Би олсон</label>
+          <label><input type="radio" name="type" value="lost">Би гээсэн</label>
+        </div>
+        <label>Юу вэ?<input id="name" required maxlength="40" placeholder="жишээ нь: Улаан үзэгний сав"></label>
+        <label>Төрөл
+          <select id="cat">
+            <option value="bag">Цүнх</option><option value="clothes">Хувцас</option><option value="bottle">Лонх ба хоол</option>
+            <option value="tech">Технологи</option><option value="stationery">Бичгийн хэрэгсэл</option><option value="keys">Түлхүүр ба карт</option><option value="other">Бусад</option>
+          </select>
+        </label>
+        <label>Хаана?<input id="place" required maxlength="40" placeholder="жишээ нь: Спорт заал"></label>
+        <button class="btn go" type="submit">Октод илгээх</button>
+        <p class="ok" id="ok" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <svg class="weed" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#12806f" opacity=".75">
+      <path d="M60 70 C40 40 80 30 60 0 C100 30 90 50 90 70Z"/>
+      <path d="M210 70 C190 45 225 30 205 5 C245 35 235 50 240 70Z"/>
+      <path d="M420 70 C400 40 440 25 420 0 C460 30 450 50 455 70Z"/>
+      <path d="M640 70 C620 45 655 30 635 8 C675 35 665 50 670 70Z"/>
+      <path d="M860 70 C840 40 880 28 860 0 C900 30 890 50 895 70Z"/>
+      <path d="M1060 70 C1040 45 1075 30 1055 6 C1095 35 1085 50 1090 70Z"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div><h3>Октогийн агуй</h3><p>Үндсэн алба, 1-р давхар<br>Нээлттэй 8:30–16:00</p></div>
+    <div><h3>Холбоо барих</h3><p>lostandfound@octolearn.example<br>020 0000 0000</p></div>
+    <div><h3>Мэдэх нь зүйтэй</h3><p>30 хоногийн дотор авагдаагүй эд зүйлсийг буяны байгууллагад өгнө.</p></div>
+  </div>
+  <p class="copy">© 2026 OctoLEARN London School</p>
+</footer>
+
+<script>
+(function(){
+  /* Хөөс */
+  var sea=document.getElementById('sea');
+  for(var n=0;n<26;n++){
+    var b=document.createElement('span'),s=6+Math.random()*26;
+    b.className='bub';b.style.width=b.style.height=s+'px';
+    b.style.left=Math.random()*100+'%';
+    b.style.animationDuration=(12+Math.random()*18)+'s';
+    b.style.animationDelay=(-Math.random()*25)+'s';
+    b.style.setProperty('--dx',(Math.random()*80-40)+'px');
+    sea.appendChild(b);
+  }
+
+  var CATS={bag:['🎒','Цүнх'],clothes:['🧥','Хувцас'],bottle:['🧴','Лонх ба хоол'],tech:['🎧','Технологи'],stationery:['✏️','Бичгийн хэрэгсэл'],keys:['🔑','Түлхүүр ба карт'],other:['📦','Бусад']};
+  var items=[
+    {id:1,type:'found',name:'Цэнхэр ус уух лонх',cat:'bottle',place:'Хоолны газар',day:'Даваа',done:false},
+    {id:2,type:'found',name:'Хар цамц, M размер',cat:'clothes',place:'Спорт заал',day:'Мягмар',done:false},
+    {id:3,type:'lost',name:'Загасан оосортой гэрийн түлхүүр',cat:'keys',place:'Тоглоомын талбай',day:'Мягмар',done:false},
+    {id:4,type:'found',name:'Утасгүй чихэвчний хайрцаг',cat:'tech',place:'Номын сан',day:'Лхагва',done:false},
+    {id:5,type:'found',name:'Ногоон математикийн дэвтэр',cat:'stationery',place:'12-р анги',day:'Лхагва',done:false},
+    {id:6,type:'lost',name:'Саарал үүргэвч',cat:'bag',place:'Автобусны буудал',day:'Пүрэв',done:false}
+  ];
+  try{var s=JSON.parse(localStorage.getItem('octoLFmn'));if(s&&s.length)items=s;}catch(e){}
+  function save(){try{localStorage.setItem('octoLFmn',JSON.stringify(items));}catch(e){}}
+
+  var filter='all',grid=document.getElementById('grid'),q=document.getElementById('q'),chips=document.getElementById('chips');
+  [['all','Бүгд'],['found','Олдсон'],['lost','Гээгдсэн']].forEach(function(f){
+    var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=f[1];
+    b.setAttribute('aria-pressed',f[0]==='all');
+    b.onclick=function(){filter=f[0];[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b);});render();};
+    chips.appendChild(b);
+  });
+
+  function render(){
+    var term=q.value.trim().toLowerCase();grid.innerHTML='';
+    var list=items.filter(function(i){
+      return (filter==='all'||i.type===filter)&&(!term||(i.name+' '+i.place+' '+CATS[i.cat][1]).toLowerCase().indexOf(term)>-1);
+    });
+    if(!list.length){var e=document.createElement('p');e.className='empty';e.textContent='Одоогоор юу ч алга. Өөр үгээр хайх эсвэл доор мэдэгдэнэ үү.';grid.appendChild(e);return;}
+    list.slice().reverse().forEach(function(i){
+      var c=document.createElement('article');c.className='card glass '+i.type+(i.done?' done':'');
+      var tag=document.createElement('span');tag.className='tag';tag.textContent=i.type==='found'?'Олдсон':'Гээгдсэн';
+      var ic=document.createElement('div');ic.className='ic';ic.textContent=CATS[i.cat][0];
+      var h=document.createElement('h3');h.textContent=i.name;
+      var m=document.createElement('p');m.className='meta';m.textContent=i.place+', '+i.day+' · '+CATS[i.cat][1];
+      var b=document.createElement('button');b.type='button';
+      b.textContent=i.done?(i.type==='found'?'Нэхэмжилсэн, албанд очоорой':'Окто хайж байна'):(i.type==='found'?'Энэ минийх':'Би үүнийг харсан');
+      if(!i.done)b.onclick=function(){i.done=true;save();render();};
+      c.appendChild(tag);c.appendChild(ic);c.appendChild(h);c.appendChild(m);c.appendChild(b);grid.appendChild(c);
+    });
+  }
+  q.addEventListener('input',render);
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var t=document.querySelector('input[name=type]:checked').value;
+    var d=['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'][new Date().getDay()];
+    items.push({id:Date.now(),type:t,name:document.getElementById('name').value.trim(),cat:document.getElementById('cat').value,place:document.getElementById('place').value.trim(),day:d,done:false});
+    save();this.reset();render();
+    document.getElementById('ok').textContent=t==='found'?'Баярлалаа! Эд зүйлээ албанд өгнө үү.':'Окто хайж эхэллээ. Дахин шалгаарай.';
+  });
+  render();
+})();
+</script>
+</body>
+</html>
